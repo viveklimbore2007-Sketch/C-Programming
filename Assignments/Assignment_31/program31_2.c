@@ -1,0 +1,69 @@
+////////////////////////////////////////////////////////
+//
+//  Name : Vivek Vilas Limbore
+//  Problem : Accept N number from user and 
+//            return the difference between largest number and smallest number 
+//
+////////////////////////////////////////////////////////
+//
+//  Input : N : 6
+//  Input : Elements : 85 66 3 93 66 88
+//
+//  Output : 90
+//
+////////////////////////////////////////////////////////
+
+
+
+#include<stdio.h>
+#include<stdlib.h>
+
+int Smallest(int Arr[], int iSize)
+{
+    int iCnt = 0;
+    int iMin = Arr[0];
+
+    for(iCnt = 1; iCnt < iSize; iCnt++)
+    {
+        if(Arr[iCnt] < iMin)
+        {
+            iMin = Arr[iCnt];
+        }
+    }
+
+    return iMin;
+}
+
+int main()
+{
+    int iLength = 0;
+    int iCnt = 0;
+    int iRet = 0;
+    int *ptr = NULL;
+
+    printf("Enter number of elements : ");
+    scanf("%d", &iLength);
+
+    ptr = (int *)malloc(iLength * sizeof(int));
+
+    if(ptr == NULL)
+    {
+        printf("Unable to allocate memory");
+        return -1;
+    }
+
+    printf("Enter elements : ");
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        scanf("%d", &ptr[iCnt]);
+    }
+
+    iRet = Largest(ptr, iLength);
+
+    printf("Largest number is : %d\n", iRet);
+
+    free(ptr);
+
+    return 0;
+}
